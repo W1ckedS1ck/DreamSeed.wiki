@@ -10,8 +10,8 @@ Complete inventory of all GitHub Secrets in the [`DreamSeed`](https://github.com
 
 | Secret / Var | Purpose | Used in |
 |-------------|---------|---------|
-| `TG_TOKEN` | Telegram bot token | `deploy.yml`, `test-restore.yml`, `health-check.yml`, `rollback.yml`, `drift-detection.yml`, `github-posture.yml` |
-| `TG_CHAT_ID` (var) | Telegram chat ID | `deploy.yml`, `test-restore.yml`, `health-check.yml`, `rollback.yml`, `drift-detection.yml`, `github-posture.yml` |
+| `TG_TOKEN` | Telegram bot token | `deploy.yml`, `test-restore.yml`, `health-check.yml`, `rollback.yml`, `drift-detection.yml` |
+| `TG_CHAT_ID` (var) | Telegram chat ID | `deploy.yml`, `test-restore.yml`, `health-check.yml`, `rollback.yml`, `drift-detection.yml` |
 | `TG_THREAD_ID` (var) | Telegram thread/topic ID | Same |
 | `DB_PASS` | MySQL password for MODX | `deploy.yml`, `test-restore.yml` |
 | `GRAFANA_PASS` | Grafana admin password | `deploy.yml`, `test-restore.yml` |
@@ -101,7 +101,8 @@ The URL points to the Prometheus endpoint, **not** the Grafana instance.
 ### Terraform (Grafana API — dashboards, folders, SM)
 
 Uses the Grafana **instance** URL (`*.grafana.net`), NOT the Prometheus endpoint.
-Instance URL is hardcoded in `grafana-cloud.yml`, not stored in secrets.
+Instance URL is hardcoded in `grafana-cloud.yml`, not stored in secrets. The dev
+instances to monitor are selected per run with the `dev_instances` input.
 
 > ⚠ **Source of truth = GitHub Secrets.** The `grafana-cloud.yml` workflow reads these from
 > GitHub Secrets, NOT from `secrets/.env`. The vault copies can drift out of date (Grafana Cloud
@@ -140,18 +141,6 @@ All set in `deploy.yml` and consumed by the respective server scripts.
 | `GOOGLE_ADS_DEVELOPER_TOKEN` | `google_ads_report.sh` (API Center) |
 | `GOOGLE_ADS_CUSTOMER_ID` | `google_ads_report.sh` |
 | `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | `google_ads_report.sh` (MCC only) |
-
----
-
-## GitHub Posture (optional)
-
-Used only by `github-posture.yml`. Both are optional: the audit still runs
-without them, with reduced coverage.
-
-| Secret | Purpose |
-|--------|---------|
-| `POSTURE_TOKEN` | Fine-grained PAT, read-only: *Secret scanning alerts*, *Dependabot alerts*, *Administration*. Without it those endpoints return 403 and are reported as medium findings. |
-| `POSTURE_HEARTBEAT_KEY` | Better Stack heartbeat for the daily audit. Without it the ping step is a no-op (no dead-man's switch). |
 
 ---
 
