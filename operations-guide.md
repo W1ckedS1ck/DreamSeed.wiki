@@ -70,12 +70,7 @@ dig +short @8.8.8.8 dreamseed.online
 SSH into server: curl -s ifconfig.me
 ```
 
-If DNS hasn't propagated → wait 5-10 min and re-run the deploy workflow with
-`-f skip_dns=true` (`--ref dev` for dev targets, `--ref main` for prod):
-
-```bash
-gh workflow run deploy.yml --ref dev -f environment=dev-hetz -f action=deploy -f web_server=nginx -f server_ip=<ip> -f skip_dns=true
-```
+If DNS hasn't propagated → wait 5-10 min and re-run: `./deploy.sh <target> -n -i <ip> --no-dns`
 
 ---
 
@@ -126,9 +121,9 @@ Check the last playbook output. Common failures:
 Re-run from last success:
 
 ```bash
-# After fixing the cause, re-deploy config only via Actions:
-gh workflow run deploy.yml --ref dev -f environment=dev-hetz -f action=deploy -f web_server=nginx -f server_ip=<ip>
-# server_ip skips Terraform + cloud-init; all 9 playbooks re-run
+# After fixing the cause, re-deploy config only:
+./deploy.sh <target> -n -i <ip>
+# This skips Terraform + cloud-init, re-runs all 9 playbooks
 ```
 
 ---
@@ -225,7 +220,7 @@ Key fields:
    - `README.md` (By the Numbers, observability, monitoring table)
    - `docs/architecture.md` ("Monitoring & Alerting" section)
    - `docs/runbook.md` — add the matching G-section (the G numbering is a documentation index, not 1:1 with rules: G16/G17 are metrics, G6 covers Nginx+Apache)
-6. Deploy via Actions (`--ref dev` for dev targets, `--ref main` for prod): `gh workflow run deploy.yml --ref dev -f environment=dev-hetz -f action=deploy -f web_server=nginx -f server_ip=<ip> -f skip_dns=true`
+6. Deploy: `./deploy.sh <target> -n -i <ip> --no-dns`
 
 ---
 
@@ -310,7 +305,7 @@ ansible-roles/<name>/
 
 4. **Add variables to `ansible/group_vars/all.yml`** if the role needs config
 
-5. **Deploy via Actions** (`--ref dev` for dev targets, `--ref main` for prod): `gh workflow run deploy.yml --ref dev -f environment=dev-hetz -f action=deploy -f web_server=nginx -f server_ip=<ip> -f skip_dns=true`
+5. **Deploy:** `./deploy.sh <target> -n -i <ip> --no-dns`
 
 ### Gotchas (from CLAUDE.md)
 

@@ -87,11 +87,10 @@ bash scripts/lint.sh --secrets  # secrets hygiene audit (gitignore, tracked file
 Without the rclone config, the deploy will finish (all services configured) but **the site will not be restored**.
 The deploy will fail at the final health check with "HTTP 403 — site not serving".
 
-You can also deploy without restore support and restore later. Real deploys run via
-GitHub Actions (use `--ref dev` for dev targets and `--ref main` for prod targets):
+You can also deploy without restore support and restore later:
 
 ```bash
-gh workflow run deploy.yml --ref dev -f environment=<target> -f action=deploy -f web_server=nginx -f server_ip=<server-ip>
+./deploy.sh <target> -n -i <server-ip>
 ```
 
 after setting up the rclone config manually on the server.
