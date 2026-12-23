@@ -331,9 +331,8 @@ Layer 3 — Application:
 
 Layer 4 — System:
   sysctl hardening (ICMP redirects, martians, core dumps disabled)
-  PAM password quality (libpam-pwquality)
-  Password max age: 90 days in /etc/login.defs (inert while accounts are
-  key-only/locked; PAM ageing is intentionally not enforced — see ADR-013)
+  PAM password quality (libpam-passwdqc)
+  Password max age: 90 days
 
 Layer 5 — Secrets:
   Ansible Vault at rest
