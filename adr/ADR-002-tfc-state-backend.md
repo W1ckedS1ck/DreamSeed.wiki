@@ -1,11 +1,10 @@
 # ADR-002: Terraform Cloud as the only state backend
 
 - **Status:** Accepted
-- **Amended:** 2026-12-22 — five Terraform roots now exist (GCP added, ADR-009); counts refreshed.
 
 ## Context
 
-Five Terraform root configurations (aws, hetzner, cloudflare, grafana, gcp) manage production resources across environments. State files contain everything needed to reconstruct — and to destroy — the infrastructure.
+Four Terraform root configurations (aws, hetzner, cloudflare, grafana) manage production resources across environments. State files contain everything needed to reconstruct — and to destroy — the infrastructure.
 
 ## Decision
 
